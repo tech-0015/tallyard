@@ -1,0 +1,5 @@
+# Formatting is checked in CI. Keep the defaults except where a wider line
+# genuinely reads better for tabular test data.
+max_width = 100
+use_small_heuristics = "Default"
+newline_style = "Unix"

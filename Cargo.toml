@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tallyard",
+    "crates/tallyard-audit",
+    "crates/tallyard-balance",
+    "crates/tallyard-chart",
+    "crates/tallyard-cli",
+    "crates/tallyard-core",
+    "crates/tallyard-corpus",
+    "crates/tallyard-fx",
+    "crates/tallyard-hold",
+    "crates/tallyard-journal",
+    "crates/tallyard-period",
+    "crates/tallyard-recon",
+    "crates/tallyard-settle",
+]
+
+[workspace.package]
+version = "0.11.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT"
+authors = ["Braian Federico <ortegabraianfederico@gmail.com>"]
+repository = "https://github.com/tech-0015/tallyard"
+
+[workspace.dependencies]
+tallyard = { path = "crates/tallyard" }
+tallyard-audit = { path = "crates/tallyard-audit" }
+tallyard-balance = { path = "crates/tallyard-balance" }
+tallyard-chart = { path = "crates/tallyard-chart" }
+tallyard-core = { path = "crates/tallyard-core" }
+tallyard-corpus = { path = "crates/tallyard-corpus" }
+tallyard-fx = { path = "crates/tallyard-fx" }
+tallyard-hold = { path = "crates/tallyard-hold" }
+tallyard-journal = { path = "crates/tallyard-journal" }
+tallyard-period = { path = "crates/tallyard-period" }
+tallyard-recon = { path = "crates/tallyard-recon" }
+tallyard-settle = { path = "crates/tallyard-settle" }
+
+[profile.release]
+opt-level = 2
+debug = false
+panic = "abort"
+
+[profile.test]
+opt-level = 1
