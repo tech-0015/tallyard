@@ -1,0 +1,12 @@
+[package]
+name = "tallyard-chart"
+description = "Chart of accounts: codes, hierarchy and posting rules"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tallyard-core.workspace = true
