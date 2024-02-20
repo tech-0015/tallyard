@@ -1,0 +1,17 @@
+[package]
+name = "tallyard-hold"
+description = "Authorization holds and available balance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tallyard-core.workspace = true
+tallyard-journal.workspace = true
+tallyard-balance.workspace = true
+
+[dev-dependencies]
+tallyard-chart.workspace = true
