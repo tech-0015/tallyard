@@ -1,0 +1,13 @@
+[package]
+name = "tallyard-audit"
+description = "Audit trail, digest chaining and replay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tallyard-core.workspace = true
+tallyard-journal.workspace = true
