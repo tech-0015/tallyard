@@ -1,0 +1,45 @@
+# Two directories in this repository are generated: the corpus partitions and
+# the challenge catalogue. Both generators are seeded, so re-running them must
+# leave the tree exactly as it was. When that stops being true the diff is
+# enormous and unreadable, which is precisely when nobody checks it by hand.
+#
+# The formatting step is not incidental. The generators emit compact literals
+# and rustfmt expands them, so the committed form is the formatted one and a
+# comparison that skips this step always fails.
+
+name: generated
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  reproducible:
+    name: generators reproduce their output
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Regenerate everything
+        run: |
+          python3 scripts/generate_corpus.py
+          python3 scripts/generate_challenges.py
+          cargo fmt --all
+
+      - name: Fail if anything moved
+        run: |
+          if ! git diff --quiet; then
+            echo "Generated output does not match its generator."
+            echo "Run the scripts in scripts/, then cargo fmt --all, and commit the result."
+            git --no-pager diff --stat
+            exit 1
+          fi
