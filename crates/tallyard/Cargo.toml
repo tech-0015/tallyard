@@ -1,0 +1,21 @@
+[package]
+name = "tallyard"
+description = "Deterministic double-entry ledger and settlement core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tallyard-audit.workspace = true
+tallyard-balance.workspace = true
+tallyard-chart.workspace = true
+tallyard-core.workspace = true
+tallyard-fx.workspace = true
+tallyard-hold.workspace = true
+tallyard-journal.workspace = true
+tallyard-period.workspace = true
+tallyard-recon.workspace = true
+tallyard-settle.workspace = true
