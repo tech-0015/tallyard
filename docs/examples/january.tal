@@ -1,0 +1,24 @@
+# The worked example from docs/ledger-model.md.
+start 2026-01
+
+open 1000 asset USD Assets
+open 1000.10 asset USD Operating cash
+open 1000.20 asset USD Trade receivable
+open 2000 liability USD Liabilities
+open 2000.10 liability USD Trade payable
+open 4000 revenue USD Sales
+open 5000 expense USD Bank charges
+
+rule invoice 1000.20 4000 revenue recognised on invoice
+rule receipt 1000.10 1000.20 a customer settled an invoice
+rule charge 5000 1000.10 the bank took its cut
+
+post invoice USD:1200.00 2026-01 invoice 4471
+post receipt USD:1200.00 2026-01 payment against 4471
+post charge USD:18.50 2026-01 monthly account fee
+
+hold 1000.10 USD:400.00
+available 1000.10
+
+trial
+check
