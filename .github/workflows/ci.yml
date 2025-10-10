@@ -1,18 +1,46 @@
-# Formatted, clippy-clean, and the tests pass. Nothing merges without all
-# three.
+# The three things that have to hold before anything merges: it is formatted,
+# clippy is quiet, and the tests pass. The offline job is the one that is easy
+# to overlook — the workspace has no dependencies and we would like to notice
+# immediately if that stops being true, rather than the first time somebody
+# builds on a machine without a network.
 
 name: ci
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build:
+  test:
+    name: test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache the build directory
+        uses: actions/cache@v4
+        with:
+          path: target
+          key: ${{ matrix.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ matrix.os }}-cargo-
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+  lint:
+    name: format and clippy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Add the components
         run: rustup component add rustfmt clippy
@@ -21,7 +49,13 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Clippy
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
-      - name: Test
-        run: cargo test --workspace
+  offline:
+    name: release build with no network
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: cargo build --workspace --release --locked --offline
